@@ -3,6 +3,7 @@ import { CatalogSection } from './components/CatalogSection';
 import { CinemaHero } from './components/CinemaHero';
 import { ClosingSplit } from './components/ClosingSplit';
 import { CompareSection } from './components/CompareSection';
+import { DesktopAuthBridge } from './components/DesktopAuthBridge';
 import { DesktopShowcase } from './components/DesktopShowcase';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
@@ -16,6 +17,10 @@ import { useLiveCatalog } from './hooks/useLiveCatalog';
 import type { CatalogItem } from './types/catalog';
 
 export function App() {
+  if (typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/auth') {
+    return <DesktopAuthBridge />;
+  }
+
   const release = useLatestRelease();
   const { buckets, heroSlides } = useLiveCatalog();
   const [selectedTitle, setSelectedTitle] = useState<CatalogItem | null>(null);
