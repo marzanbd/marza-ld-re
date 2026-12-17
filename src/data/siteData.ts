@@ -150,6 +150,12 @@ export const DESKTOP_MOMENTS: DesktopMoment[] = [
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
+    feature: 'Monthly cost',
+    marza: '100% free, no subscription',
+    moviebox: 'VIP required for new titles',
+    otherOtt: 'Paid monthly plans',
+  },
+  {
     feature: 'Windows desktop app',
     marza: 'Dedicated lightweight app',
     moviebox: 'Mobile or browser only',
@@ -178,12 +184,6 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     marza: 'DhakaFlix and CircleFTP built in',
     moviebox: 'Not included',
     otherOtt: 'Not included',
-  },
-  {
-    feature: 'Monthly cost',
-    marza: 'Completely free, no subscription',
-    moviebox: 'VIP required for new titles',
-    otherOtt: 'Paid monthly plans',
   },
 ];
 

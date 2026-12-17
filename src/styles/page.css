@@ -226,6 +226,12 @@
   padding-top: var(--space-xs);
 }
 
+.hero-free-note {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
 .hero-caption-box {
   display: flex;
   flex-direction: column;

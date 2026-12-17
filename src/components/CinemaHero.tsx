@@ -76,6 +76,10 @@ export function CinemaHero({ slides, release }: CinemaHeroProps) {
               <span>Android coming soon</span>
             </button>
           </div>
+
+          <p className="hero-free-note">
+            100% free platform for Windows 10 and 11, no subscription and no credit card.
+          </p>
         </div>
 
         {active && (
