@@ -20,7 +20,7 @@ export function CinemaHero({ slides, release }: CinemaHeroProps) {
     if (isPaused || slides.length < 2) return undefined;
     const id = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 6500);
+    }, 5000);
     return () => window.clearInterval(id);
   }, [isPaused, slides.length]);
 
@@ -33,10 +33,6 @@ export function CinemaHero({ slides, release }: CinemaHeroProps) {
       className="cinema-hero"
       id="download"
       aria-label="Marza Stream hero"
-      onMouseEnter={() => setHoveredOrFocused(true)}
-      onMouseLeave={() => setHoveredOrFocused(false)}
-      onFocus={() => setHoveredOrFocused(true)}
-      onBlur={() => setHoveredOrFocused(false)}
     >
       <div className="hero-backdrop-stage" aria-hidden="true">
         {slides.map((slide, i) => (
@@ -84,14 +80,20 @@ export function CinemaHero({ slides, release }: CinemaHeroProps) {
 
         {active && (
           <div className="hero-caption-box" aria-live="polite">
-            <div className="hero-caption-text">
+            <div className="hero-caption-text" key={active.id}>
               <span className="hero-caption-name">{active.name}</span>
               <span className="hero-caption-year">
                 {active.year} {active.rating ? `IMDb ${active.rating}` : ''}
               </span>
             </div>
 
-            <div className="hero-controls">
+            <div
+              className="hero-controls"
+              onMouseEnter={() => setHoveredOrFocused(true)}
+              onMouseLeave={() => setHoveredOrFocused(false)}
+              onFocus={() => setHoveredOrFocused(true)}
+              onBlur={() => setHoveredOrFocused(false)}
+            >
               <div className="hero-bars" role="tablist" aria-label="Featured cinema stills">
                 {slides.map((slide, i) => (
                   <button
