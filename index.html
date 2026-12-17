@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Marza Stream — Native Windows Desktop Cinema</title>
+    <title>Marza Stream — Movies, Series &amp; Anime in 4K on Windows</title>
     <meta
       name="description"
-      content="Stream movies, series, and anime from MovieBox, 4KHDHub, Dramachi, and local BDIX servers inside one native Windows app powered by hardware-accelerated mpv."
+      content="Stream trending movies, hit series, K-Drama, and anime in 4K Ultra HD with Bengali, Hindi & English audio and offline downloads — all inside one clean Windows app."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,11 +33,11 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary">
-          <a href="#catalog">Catalog</a>
-          <a href="#preview">Interface</a>
-          <a href="#sources">Sources</a>
+          <a href="#explore">Explore</a>
+          <a href="#providers">Providers</a>
+          <a href="#features">Experience</a>
           <a href="#compare">Compare</a>
-          <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
         </nav>
 
         <a
@@ -49,13 +49,13 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <span>Download</span>
+          <span>Download App</span>
         </a>
       </div>
     </header>
 
     <main id="top">
-      <!-- Full-Bleed Atmospheric Cinema Hero powered by Live Movie Backdrops -->
+      <!-- Full-Bleed Cinema Hero with Live Rotating Movie Backdrops -->
       <section class="cinema-hero" id="download">
         <div class="hero-backdrop-stage" aria-hidden="true">
           <img
@@ -70,10 +70,10 @@
 
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Windows Desktop Cinema</p>
-            <h1 class="hero-title">Every source. Native speed. Zero browser lag.</h1>
+            <p class="eyebrow">Cinema on Windows</p>
+            <h1 class="hero-title">Unlimited movies, series &amp; anime in one place.</h1>
             <p class="hero-subtitle">
-              One lightweight Windows app uniting MovieBox, 4KHDHub, Dramachi, and local BDIX servers — powered by an embedded hardware-accelerated mpv player.
+              Watch the latest releases in 4K Ultra HD, switch Bengali, Hindi &amp; English audio anytime, or download full movies and episodes to watch offline.
             </p>
 
             <div class="cta-row">
@@ -92,138 +92,222 @@
                   <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
                   <path d="M12 18h.01" />
                 </svg>
-                <span>Android App</span>
+                <span>Android</span>
                 <span class="btn-secondary-tag">Coming Soon</span>
               </span>
             </div>
 
-            <p class="release-meta">
-              <strong class="js-version-text">Latest Release</strong>
-              <span class="js-size-text"> · ~60 MB · Windows 10 / 11 (64-bit)</span> · All-in-one installer · Auto-updates built in
-            </p>
+            <div class="hero-facts">
+              <span>4K Ultra HD</span>
+              <span class="fact-sep" aria-hidden="true">·</span>
+              <span>Offline Downloads</span>
+              <span class="fact-sep" aria-hidden="true">·</span>
+              <span>Bengali &amp; Hindi Dubs</span>
+              <span class="fact-sep" aria-hidden="true">·</span>
+              <span class="js-version-text">Windows 10 &amp; 11</span>
+              <span class="js-size-text"></span>
+            </div>
           </div>
 
           <div class="hero-film-meta" aria-live="polite">
             <div class="hero-film-caption">
-              <span class="hero-film-kicker">Featured Backdrop</span>
+              <span class="hero-film-kicker">Now Trending</span>
               <span class="hero-film-name" id="heroFilmTitle">Dune: Part Two</span>
               <span class="hero-film-sub" id="heroFilmMeta">2024 · IMDb 8.5</span>
             </div>
-            <div class="hero-bars" id="heroBars" role="tablist" aria-label="Featured cinema backdrops"></div>
+            <div class="hero-bars" id="heroBars" role="tablist" aria-label="Featured cinema banners"></div>
           </div>
         </div>
       </section>
 
-      <!-- Live Auto-Scrolling Trending Cinema Poster Wall -->
-      <section class="marquee-section" id="catalog">
-        <div class="wrap marquee-head">
-          <div>
-            <p class="eyebrow">Live Catalog Preview</p>
-            <h2 class="section-title">Trending movies &amp; series, ready to play in 4K.</h2>
-          </div>
-          <p class="marquee-note">
-            Live titles indexed across MovieBox, 4KHDHub, Dramachi, and local BDIX servers.
-          </p>
-        </div>
+      <!-- Live Interactive OTT Catalog Browser -->
+      <section class="catalog-section" id="explore">
+        <div class="wrap">
+          <div class="catalog-topbar">
+            <div>
+              <p class="eyebrow">Explore Tonight</p>
+              <h2 class="section-title">Fresh releases, classics, and binge-worthy series.</h2>
+            </div>
 
-        <div class="marquee-viewport">
-          <div class="marquee-track track-left" id="movieMarquee" aria-label="Trending movies"></div>
-          <div class="marquee-track track-right" id="seriesMarquee" aria-label="Trending series"></div>
+            <nav class="cat-tabs" role="tablist" aria-label="Browse categories">
+              <button type="button" role="tab" aria-selected="true" class="cat-tab active" data-cat="trending">
+                Trending
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="movies">
+                Top Movies
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="series">
+                Hit Series
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="action">
+                Action &amp; Sci-Fi
+              </button>
+            </nav>
+          </div>
+
+          <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+          <p class="catalog-hint">Click any title to preview details — watch full-length or download offline inside the Marza Stream Windows app.</p>
         </div>
       </section>
 
-      <!-- Real Frameless Windows Desktop Interface Showcase -->
-      <section class="section" id="preview">
+      <!-- Supported Providers Strip (Clean Consumer Presentation) -->
+      <section class="section" id="providers">
         <div class="wrap">
           <div class="section-header">
-            <p class="eyebrow">Desktop Craft</p>
-            <h2 class="section-title">Designed for the big screen, built in Rust.</h2>
+            <p class="eyebrow">Included Providers</p>
+            <h2 class="section-title">Five major providers, seamlessly in one library.</h2>
             <p class="section-desc">
-              No bloated Electron browser eating gigabytes of memory. Marza Stream renders a clean frameless Windows 11 interface with a hardware-accelerated native mpv video surface embedded directly inside.
+              Switch effortlessly between your favorite providers without juggling multiple apps or websites.
             </p>
           </div>
 
-          <div class="app-window" id="previewTrigger" role="button" tabindex="0" aria-label="Inspect full Marza Stream desktop interface">
-            <img
-              src="./assets/app-preview.jpg"
-              alt="Marza Stream Windows 11 desktop app showing featured hero, unified source bar, and Continue Watching"
-            />
-          </div>
-
-          <div class="craft-pillars">
-            <div class="craft-pillar">
-              <span class="pillar-num">01</span>
-              <h3>Native Direct3D 11 Playback</h3>
-              <p>Plays 4K UHD, HDR, AV1, and HEVC (H.265) smoothly even on budget laptops with zero transcoding lag and a 200 MiB instant-seek buffer.</p>
+          <div class="providers-band">
+            <div class="provider-item">
+              <span class="provider-num">01</span>
+              <h3 class="provider-name">MovieBox</h3>
+              <p class="provider-tag">Global Cinema &amp; Regional Dubs</p>
             </div>
-            <div class="craft-pillar">
-              <span class="pillar-num">02</span>
-              <h3>Live MKV Multi-Audio &amp; Dubs</h3>
-              <p>Switch Bengali, Hindi, English, or Original dubs — plus embedded MKV audio tracks and subtitles on 4KHDHub &amp; BDIX — with zero reload.</p>
+            <div class="provider-item">
+              <span class="provider-num">02</span>
+              <h3 class="provider-name">4KHDHub</h3>
+              <p class="provider-tag">4K Ultra HD &amp; Multi-Audio</p>
             </div>
-            <div class="craft-pillar">
-              <span class="pillar-num">03</span>
-              <h3>Exact Page &amp; Time Resume</h3>
-              <p>Remembers your active screen, episode, and exact playback second across restarts so you pick up right where you paused.</p>
+            <div class="provider-item">
+              <span class="provider-num">03</span>
+              <h3 class="provider-name">Dramachi</h3>
+              <p class="provider-tag">K-Drama, Asian Series &amp; Anime</p>
             </div>
-            <div class="craft-pillar">
-              <span class="pillar-num">04</span>
-              <h3>One-Click Silent Updates</h3>
-              <p>When a new release lands, an unobtrusive bar inside the app downloads the installer, updates cleanly, and relaunches automatically.</p>
+            <div class="provider-item">
+              <span class="provider-num">04</span>
+              <h3 class="provider-name">DhakaFlix</h3>
+              <p class="provider-tag">High-Speed Local BDIX Library</p>
+            </div>
+            <div class="provider-item">
+              <span class="provider-num">05</span>
+              <h3 class="provider-name">CircleFTP</h3>
+              <p class="provider-tag">Direct Local BDIX Releases</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Five Unified Streaming Sources -->
-      <section class="section" id="sources">
+      <!-- Real Windows Desktop Showcase -->
+      <section class="section showcase-section" id="preview">
         <div class="wrap">
-          <div class="section-header">
-            <p class="eyebrow">Unified Sources</p>
-            <h2 class="section-title">Five live providers. Automatic fallback.</h2>
+          <div class="section-header centered">
+            <p class="eyebrow">Built for Desktop</p>
+            <h2 class="section-title">A true theater experience on your PC.</h2>
             <p class="section-desc">
-              Browse everything mixed together or isolate any single source from the channel bar. If one provider only carries a 15-minute preview, Marza Stream automatically resolves full-length streams from the others.
+              Clean, fast, distraction-free dark interface crafted for movies and late-night binge sessions.
             </p>
           </div>
 
-          <div class="sources-ledger">
-            <article class="source-col">
-              <span class="source-index">01</span>
-              <h3 class="source-name">MovieBox</h3>
-              <p class="source-role">Global catalog with instant Bengali, Hindi, and English dub switching plus full episode tracking.</p>
+          <div class="theater-frame">
+            <div class="app-window" id="previewTrigger" role="button" tabindex="0" aria-label="Expand Marza Stream desktop interface">
+              <img
+                src="./assets/app-preview.jpg"
+                alt="Marza Stream Windows desktop app interface showing featured movie hero, provider bar, and Continue Watching"
+              />
+            </div>
+            <p class="stage-caption">Click screenshot to view full screen</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real OTT Platform Features -->
+      <section class="section" id="features">
+        <div class="wrap">
+          <div class="section-header">
+            <p class="eyebrow">The Experience</p>
+            <h2 class="section-title">Everything you expect from a modern OTT platform.</h2>
+          </div>
+
+          <div class="ott-features">
+            <article class="ott-feature">
+              <div class="ott-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="15" x="2" y="4" rx="2" />
+                  <path d="M8 21h8" />
+                  <path d="M12 19v2" />
+                </svg>
+              </div>
+              <h3>4K Ultra HD &amp; Zero-Lag Playback</h3>
+              <p>Enjoy sharp 4K and Full HD streams with instant timeline scrubbing — smooth even on everyday laptops without dedicated graphics cards.</p>
             </article>
-            <article class="source-col">
-              <span class="source-index">02</span>
-              <h3 class="source-name">4KHDHub</h3>
-              <p class="source-role">High-bitrate 4K UHD, 1080p HEVC, and Multi-Audio MKV releases resolved over fast direct mirrors.</p>
+
+            <article class="ott-feature">
+              <div class="ott-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 8 6 6" />
+                  <path d="m4 14 6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="m22 22-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg>
+              </div>
+              <h3>Bengali, Hindi &amp; English Audio</h3>
+              <p>Switch effortlessly between original audio, Bengali dubs, Hindi dubs, multi-audio tracks, and crisp subtitles right inside the player.</p>
             </article>
-            <article class="source-col">
-              <span class="source-index">03</span>
-              <h3 class="source-name">Dramachi</h3>
-              <p class="source-role">Asian drama, K-Drama, and anime collection with direct CDN playback and multiple language versions.</p>
+
+            <article class="ott-feature">
+              <div class="ott-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </div>
+              <h3>Download &amp; Watch Offline</h3>
+              <p>Save full movies and series episodes directly to your PC with live download tracking, and play them anytime without internet.</p>
             </article>
-            <article class="source-col">
-              <span class="source-index">04</span>
-              <h3 class="source-name">DhakaFlix BDIX</h3>
-              <p class="source-role">High-speed Bangladesh local BDIX streaming with instant buffering, automatically enabled on peering ISPs.</p>
+
+            <article class="ott-feature">
+              <div class="ott-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <h3>Smart Continue Watching</h3>
+              <p>Close the app mid-movie and come back tomorrow — Marza Stream resumes from the exact episode and second you left off.</p>
             </article>
-            <article class="source-col">
-              <span class="source-index">05</span>
-              <h3 class="source-name">CircleFTP BDIX</h3>
-              <p class="source-role">Direct local BDIX FTP catalog auto-detected whenever your ISP supports CircleFTP peering.</p>
+
+            <article class="ott-feature">
+              <div class="ott-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Family-Safe Viewing</h3>
+              <p>Strict built-in filtering keeps adult content and low-quality cam rips out of your home feed, search results, and recommendations.</p>
+            </article>
+
+            <article class="ott-feature">
+              <div class="ott-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+              </div>
+              <h3>Seamless In-App Updates</h3>
+              <p>Never hunt for new installers manually. Whenever a new version launches, update cleanly inside the app with a single click.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Comparison Table -->
+      <!-- Comparison Matrix -->
       <section class="section" id="compare">
         <div class="wrap">
           <div class="section-header">
-            <p class="eyebrow">Comparison</p>
-            <h2 class="section-title">Marza Stream vs MovieBox &amp; OTT platforms.</h2>
+            <p class="eyebrow">Side by Side</p>
+            <h2 class="section-title">Marza Stream vs MovieBox &amp; Other OTT Platforms.</h2>
             <p class="section-desc">
-              Why a dedicated native Windows multi-source app beats browser tabs, mobile-only apps, and fragmented subscriptions.
+              See why viewers switch to one dedicated desktop cinema app.
             </p>
           </div>
 
@@ -231,7 +315,7 @@
             <table class="compare-table">
               <thead>
                 <tr>
-                  <th>Capability</th>
+                  <th>Feature</th>
                   <th class="col-marza">
                     <span class="compare-head-brand">
                       <span class="mini-mark marza" aria-hidden="true">
@@ -268,81 +352,81 @@
               </thead>
               <tbody>
                 <tr>
-                  <td class="feature-cell">Native Windows 10/11 App</td>
+                  <td class="feature-cell">Dedicated Windows Desktop App</td>
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      Native Rust + mpv
+                      Fast &amp; lightweight desktop app
                     </span>
                   </td>
-                  <td class="cell-muted">Mobile-focused / Web</td>
-                  <td class="cell-muted">Browser or heavy wrapper</td>
+                  <td class="cell-muted">Mobile-focused / Web only</td>
+                  <td class="cell-muted">Browser tab or heavy wrapper</td>
                 </tr>
                 <tr>
-                  <td class="feature-cell">Multi-Source Streaming</td>
+                  <td class="feature-cell">Included Providers</td>
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      5 Sources + Auto Fallback
+                      5 Providers in one app
                     </span>
                   </td>
                   <td class="cell-muted">Single catalog only</td>
-                  <td class="cell-muted">Split across 5+ apps</td>
+                  <td class="cell-muted">Split across 5+ separate apps</td>
                 </tr>
                 <tr>
-                  <td class="feature-cell">4K UHD &amp; HEVC Hardware Decode</td>
+                  <td class="feature-cell">4K Ultra HD Quality</td>
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      Full 4K / HDR via mpv
+                      Included across 4K releases
                     </span>
                   </td>
                   <td class="cell-muted">Often capped at 720p–1080p</td>
-                  <td class="cell-muted">Top-tier plan required</td>
+                  <td class="cell-muted">Locked to most expensive tier</td>
                 </tr>
                 <tr>
-                  <td class="feature-cell">Regional Dubs + MKV Multi-Audio</td>
+                  <td class="feature-cell">Bengali, Hindi &amp; Multi-Audio</td>
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      Bengali, Hindi, English &amp; MKV tracks
+                      Instant audio &amp; subtitle switching
                     </span>
                   </td>
-                  <td class="cell-muted">Limited to MovieBox uploads</td>
-                  <td class="cell-muted">Region-locked audio</td>
+                  <td class="cell-muted">Limited to single uploads</td>
+                  <td class="cell-muted">Region-restricted audio</td>
                 </tr>
                 <tr>
-                  <td class="feature-cell">Local Bangladesh BDIX Speed</td>
+                  <td class="feature-cell">Offline Movie &amp; Episode Downloads</td>
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      DhakaFlix &amp; CircleFTP built in
+                      Save directly to your PC
                     </span>
                   </td>
-                  <td class="cell-muted">Not supported</td>
-                  <td class="cell-muted">Not supported</td>
+                  <td class="cell-muted">Mobile app only</td>
+                  <td class="cell-muted">Expiring DRM downloads</td>
                 </tr>
                 <tr>
-                  <td class="feature-cell">Strict Family-Safe Filter</td>
+                  <td class="feature-cell">High-Speed Local BDIX Support</td>
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      18+ &amp; CAM filtered across all sources
+                      DhakaFlix &amp; CircleFTP included
                     </span>
                   </td>
-                  <td class="cell-muted">Manual toggle / inconsistent</td>
-                  <td class="cell-muted">Per-profile PIN</td>
+                  <td class="cell-muted">Not available</td>
+                  <td class="cell-muted">Not available</td>
                 </tr>
                 <tr>
-                  <td class="feature-cell">Silent Auto-Updates</td>
+                  <td class="feature-cell">Monthly Subscription</td>
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      One-click in-app updater
+                      Free to download &amp; watch
                     </span>
                   </td>
-                  <td class="cell-muted">Manual APK / website checks</td>
-                  <td class="cell-muted">Store-managed</td>
+                  <td class="cell-muted">VIP required for new titles</td>
+                  <td class="cell-muted">Multiple recurring fees</td>
                 </tr>
               </tbody>
             </table>
@@ -350,39 +434,91 @@
         </div>
       </section>
 
-      <!-- Install Guide + Final CTA -->
-      <section class="section" id="install">
+      <!-- Classic OTT FAQ Accordion -->
+      <section class="section" id="faq">
         <div class="wrap">
-          <div class="section-header">
-            <p class="eyebrow">Quick Setup</p>
-            <h2 class="section-title">Installed and watching in under a minute.</h2>
-            <p class="section-desc">
-              No Python, no Node.js, and no external codecs needed. Everything is bundled into one compact Windows installer.
-            </p>
-          </div>
+          <div class="faq-layout">
+            <div>
+              <p class="eyebrow">Questions</p>
+              <h2 class="section-title">Frequently asked questions.</h2>
+              <p class="section-desc">
+                Quick answers about installing, watching offline, audio languages, and upcoming platforms.
+              </p>
+            </div>
 
-          <div class="install-steps">
-            <div class="install-step">
-              <div class="step-num">01</div>
-              <h3>Download the installer</h3>
-              <p>Grab the latest single-file Windows Setup executable directly from GitHub Releases.</p>
-            </div>
-            <div class="install-step">
-              <div class="step-num">02</div>
-              <h3>Run Marza-Stream-Setup.exe</h3>
-              <p>Installs into your user folder without admin prompts and adds Desktop &amp; Start Menu shortcuts.</p>
-            </div>
-            <div class="install-step">
-              <div class="step-num">03</div>
-              <h3>Stream &amp; auto-update</h3>
-              <p>Watch immediately across all 5 sources. Future versions update silently inside the app.</p>
+            <div class="faq-list" id="faqList">
+              <div class="faq-item open">
+                <button type="button" class="faq-q" aria-expanded="true">
+                  <span>Is Marza Stream free to install and use?</span>
+                  <span class="faq-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-a">
+                  <p>Yes. You can download the Windows installer for free and start watching movies, series, and anime right away without any monthly subscription.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>Can I download movies and episodes to watch offline?</span>
+                  <span class="faq-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-a">
+                  <p>Yes. Click the Download button on any movie or series episode to save it directly into your Downloads folder and play it offline anytime from the Downloads tab.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>Does it support Bengali and Hindi dubbed movies &amp; anime?</span>
+                  <span class="faq-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-a">
+                  <p>Yes. You can switch between Bengali, Hindi, English, and Original audio tracks right inside the player, along with multi-language subtitles.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>Will it run smoothly on a normal or older Windows laptop?</span>
+                  <span class="faq-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-a">
+                  <p>Yes. Marza Stream is built to be lightweight with a built-in cinema video engine, so 1080p and 4K playback stays smooth with low CPU and memory usage on Windows 10 and Windows 11.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>How do I get future updates?</span>
+                  <span class="faq-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-a">
+                  <p>Marza Stream checks for new releases automatically when you open the app. Whenever an update is ready, click Update Now and the app updates and restarts itself cleanly.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-q" aria-expanded="false">
+                  <span>When is the Android app coming?</span>
+                  <span class="faq-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-a">
+                  <p>The Windows desktop app is available now. Our Android version is currently in development and will be released here soon.</p>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
+      <!-- Final Download Band -->
+      <section class="section final-band-section">
+        <div class="wrap">
           <div class="final-cta-band">
             <div>
-              <h2>Bring every source to your Windows desktop.</h2>
-              <p>Download Marza Stream — native mpv playback, 4K MKV audio tracks, and built-in auto-updates.</p>
+              <p class="eyebrow" style="margin-bottom: 10px;">Get Started</p>
+              <h2>Start streaming on Windows in 60 seconds.</h2>
+              <p>All five providers, 4K playback, regional dubs, and offline downloads — in one clean installer.</p>
             </div>
             <div class="cta-row" style="margin-bottom: 0;">
               <a
@@ -402,16 +538,58 @@
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <span>Marza Stream · Windows Desktop App (<span class="js-version-text">Latest</span>)</span>
+        <div class="footer-brand">
+          <span class="mini-mark marza" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+              <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+            </svg>
+          </span>
+          <span>Marza Stream · Windows Desktop App (<span class="js-version-text">Latest</span>)</span>
+        </div>
         <div class="footer-links">
-          <a href="https://github.com/marzanbd/marza-ld-re/releases" target="_blank" rel="noreferrer">All Releases</a>
-          <a href="#catalog">Catalog</a>
+          <a href="#explore">Explore</a>
+          <a href="#providers">Providers</a>
           <a href="#compare">Compare</a>
-          <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/marzanbd/marza-ld-re/releases" target="_blank" rel="noreferrer">Releases</a>
         </div>
       </div>
     </footer>
 
+    <!-- Interactive Movie Preview Modal (Real OTT Browse Experience) -->
+    <div class="modal-backdrop" id="movieModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="movie-modal">
+        <button type="button" class="modal-close" id="movieModalClose" aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="movie-modal-hero">
+          <img id="modalBackdrop" src="" alt="" />
+          <div class="movie-modal-scrim" />
+        </div>
+        <div class="movie-modal-body">
+          <h3 id="modalTitle"></h3>
+          <div class="modal-meta" id="modalMeta"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-actions">
+            <a
+              href="https://github.com/marzanbd/marza-ld-re/releases/latest/download/Marza-Stream-Setup.exe"
+              class="btn-primary js-download-link"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <span>Watch in Marza Stream — Download App</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Size App Screenshot Lightbox -->
     <div class="lightbox" id="lightbox" aria-hidden="true">
       <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -419,7 +597,7 @@
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
-      <img src="./assets/app-preview.jpg" alt="Marza Stream full desktop preview" />
+      <img src="./assets/app-preview.jpg" alt="Marza Stream full desktop interface preview" />
     </div>
 
     <script src="./app.js" defer></script>
