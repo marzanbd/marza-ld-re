@@ -1,7 +1,7 @@
-/* Hallmark · shape: Marquee Hero · genre: atmospheric · theme: Kiln (deal 2/3, seed marza-stream-windows-cinema-477d·dd4be008·2026-12-17·r0) · job: try · draw: 1a8b02
- * hero: Poster · nav: edge-aligned · footer: colophon block · imagery: photographs, the product · signature: live cinema backdrop with interactive 5-provider catalog and real Windows app switcher · kiln: ember
- * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E5 S5 R5 V4 · weakest: V, kept full-bleed Poster hero per user request; varied every section below with Rail, Showcase Switcher, Hairline Rows, Statement, Borderless Table, and Split Close */
+/* Hallmark · shape: Marquee Hero · genre: atmospheric · theme: custom (Marza Obsidian Red) · job: try · draw: 1a8b02
+ * hero: Poster · nav: edge-aligned · footer: colophon block · imagery: photographs, the product · signature: live cinema backdrop in obsidian black and crimson red with interactive 5-provider catalog and real Windows app switcher
+ * axes: dark/grotesk-sans/crimson · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, preserved obsidian black and cinema red brand palette requested by owner while polishing every section below the hero to Hallmark discipline */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -81,7 +81,7 @@
   color: var(--color-ink);
 }
 
-/* Controls (Kiln pill pair) */
+/* Controls (Marza Cinema Red + Obsidian Ghost) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -89,10 +89,11 @@
   gap: var(--space-xs);
   min-height: 50px;
   padding-inline: var(--space-lg);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-btn);
   border: 0;
+  font-family: var(--font-display);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -110,7 +111,7 @@
 }
 
 .btn--primary:hover {
-  background: var(--heat-4);
+  background: var(--color-accent-hover);
 }
 
 .btn--primary:active {
@@ -371,12 +372,13 @@
 .tab-pill {
   min-height: 44px;
   padding-inline: var(--space-md);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-btn);
   border: var(--rule-hair) solid var(--color-rule);
   background: transparent;
   color: var(--color-muted);
+  font-family: var(--font-display);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
@@ -389,7 +391,7 @@
 
 .tab-pill.is-active {
   background: var(--color-paper-2);
-  border-color: var(--color-ink-2);
+  border-color: var(--color-accent);
   color: var(--color-ink);
 }
 
@@ -687,11 +689,11 @@
   flex-shrink: 0;
 }
 
-.heat-step-1 { background: var(--heat-2); }
-.heat-step-2 { background: var(--heat-3); }
-.heat-step-3 { background: var(--heat-4); }
-.heat-step-4 { background: var(--heat-5); }
-.heat-step-5 { background: var(--heat-6); }
+.heat-step-1 { background: var(--color-accent); }
+.heat-step-2 { background: var(--color-accent); }
+.heat-step-3 { background: var(--color-accent); }
+.heat-step-4 { background: var(--color-accent); }
+.heat-step-5 { background: var(--color-accent); }
 
 /* 5. Giant Kiln Editorial Statement */
 .statement-display {
@@ -787,7 +789,7 @@
 }
 
 .cell-check svg {
-  color: var(--color-accent);
+  color: var(--color-success);
   flex-shrink: 0;
 }
 
