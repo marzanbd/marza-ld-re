@@ -1,101 +1,28 @@
-import { useEffect, useState } from 'react';
-import { Clapperboard, Loader2 } from 'lucide-react';
-import {
-  GoogleAuthProvider,
-  getAuth,
-  getRedirectResult,
-  signInWithPopup,
-  signInWithRedirect,
-} from 'firebase/auth';
+import { useState } from 'react';
+import { Check, Clapperboard, Loader2 } from 'lucide-react';
+import { GoogleAuthProvider, getAuth, signInWithPopup } from 'firebase/auth';
 import { firebaseApp } from '../lib/firebase';
-
-const STORAGE_KEY = 'marza_desktop_oauth_ctx';
-
-interface OAuthCtx {
-  state: string;
-  port: number;
-}
 
 export function DesktopAuthBridge() {
   const params = new URLSearchParams(window.location.search);
-  const urlState = (params.get('state') || '').trim();
+  const state = (params.get('state') || '').trim();
   const rawPort = Number(params.get('port') || 3456);
-  const urlPort = Number.isFinite(rawPort) && rawPort >= 1024 && rawPort <= 65535 ? rawPort : 3456;
+  const port = Number.isFinite(rawPort) && rawPort >= 1024 && rawPort <= 65535 ? rawPort : 3456;
 
-  const [status, setStatus] = useState<'ready' | 'loading' | 'done' | 'error'>('loading');
+  const [status, setStatus] = useState<'ready' | 'loading' | 'done' | 'error'>('ready');
   const [error, setError] = useState('');
+  const [doneUrl, setDoneUrl] = useState('');
+  const [signedEmail, setSignedEmail] = useState('');
 
-  const completeToDesktop = (ctx: OAuthCtx, idToken: string) => {
-    try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
-    setStatus('done');
-    window.location.href = `http://127.0.0.1:${ctx.port}/api/auth/done?state=${encodeURIComponent(ctx.state)}&idToken=${encodeURIComponent(idToken)}`;
-  };
-
-  useEffect(() => {
-    let cancelled = false;
-    async function init() {
-      const auth = getAuth(firebaseApp);
-
-      // 1. Check if returning from Google redirect sign-in
-      try {
-        const redirectRes = await getRedirectResult(auth);
-        if (redirectRes) {
-          const cred = GoogleAuthProvider.credentialFromResult(redirectRes);
-          const idToken = cred?.idToken || '';
-          let ctx: OAuthCtx = { state: urlState, port: urlPort };
-          try {
-            const saved = sessionStorage.getItem(STORAGE_KEY);
-            if (saved) ctx = JSON.parse(saved) as OAuthCtx;
-          } catch { /* ignore */ }
-          if (idToken && ctx.state) {
-            completeToDesktop(ctx, idToken);
-            return;
-          }
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setStatus('error');
-          setError((err as { message?: string })?.message || 'Google sign-in failed.');
-        }
-        return;
-      }
-
-      if (!urlState) {
-        if (!cancelled) {
-          setStatus('ready');
-          setError('Open Google sign-in from the Marza Stream desktop app.');
-        }
-        return;
-      }
-
-      // 2. Store state & immediately redirect same tab to Google account picker (zero popups!)
-      try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ state: urlState, port: urlPort }));
-      } catch { /* ignore */ }
-
-      const provider = new GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-      try {
-        await signInWithRedirect(auth, provider);
-      } catch {
-        if (!cancelled) setStatus('ready');
-      }
+  // IMPORTANT: Always trigger signInWithPopup directly from a user click.
+  // Never auto-call signInWithRedirect on mount — Chrome storage partitioning
+  // and stripped query strings cause an infinite sign-up loop.
+  const handleGoogleSignIn = async () => {
+    if (!state) {
+      setStatus('error');
+      setError('Missing desktop session. Open Google Sign-In directly from the Marza Stream app.');
+      return;
     }
-
-    void init();
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const handleManualPopup = async () => {
-    let ctx: OAuthCtx = { state: urlState, port: urlPort };
-    try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      if (saved && !ctx.state) ctx = JSON.parse(saved) as OAuthCtx;
-    } catch { /* ignore */ }
-    if (!ctx.state) return;
 
     setStatus('loading');
     setError('');
@@ -103,13 +30,32 @@ export function DesktopAuthBridge() {
       const auth = getAuth(firebaseApp);
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
-      const res = await signInWithPopup(auth, provider);
-      const idToken = GoogleAuthProvider.credentialFromResult(res)?.idToken || '';
-      if (!idToken) throw new Error('Could not retrieve Google sign-in token.');
-      completeToDesktop(ctx, idToken);
+      const result = await signInWithPopup(auth, provider);
+      const cred = GoogleAuthProvider.credentialFromResult(result);
+      const idToken = cred?.idToken || '';
+      if (!idToken) {
+        throw new Error('Google did not return an ID token. Please try again.');
+      }
+
+      const callbackUrl = `http://127.0.0.1:${port}/api/auth/done?state=${encodeURIComponent(state)}&idToken=${encodeURIComponent(idToken)}`;
+      setSignedEmail(result.user.email || result.user.displayName || '');
+      setDoneUrl(callbackUrl);
+      setStatus('done');
+
+      // Top-level navigation hands the token straight back to Marza Stream (no CORS/PNA issues)
+      window.location.assign(callbackUrl);
     } catch (err) {
+      const code = (err as { code?: string })?.code || '';
       setStatus('error');
-      setError((err as { message?: string })?.message || 'Google sign-in was cancelled.');
+      if (code.includes('popup-closed-by-user')) {
+        setError('Google sign-in popup was closed before completing.');
+      } else if (code.includes('popup-blocked')) {
+        setError('Please allow popups for this site and click Continue with Google again.');
+      } else if (code.includes('unauthorized-domain')) {
+        setError('Domain is not authorized in Firebase Authentication settings.');
+      } else {
+        setError((err as { message?: string })?.message || 'Google sign-in failed. Please try again.');
+      }
     }
   };
 
@@ -119,34 +65,41 @@ export function DesktopAuthBridge() {
         <div className="brand-mark bridge-mark" aria-hidden="true">
           <Clapperboard size={20} strokeWidth={2} />
         </div>
-        <h1>Sign in to Marza Stream</h1>
+        <h1>
+          {status === 'done' ? 'Signed in!' : 'Sign in to Marza Stream'}
+        </h1>
         <p className="bridge-desc">
           {status === 'done'
-            ? 'Signed in! Returning you to Marza Stream...'
-            : status === 'loading'
-              ? 'Redirecting to Google account selection...'
-              : 'Continue with your Google account to sync your Watch History, Favorites, and Settings.'}
+            ? `Sending ${signedEmail || 'your account'} back to Marza Stream desktop app...`
+            : !state
+              ? 'Please click "Continue with Google in Browser" inside the Marza Stream desktop app to start signing in.'
+              : 'Click the button below to choose your Google account. You will be returned to Marza Stream automatically.'}
         </p>
 
         {error && <p className="bridge-err">{error}</p>}
 
-        {status !== 'done' && (
+        {status === 'done' ? (
+          <a href={doneUrl} className="btn btn--primary bridge-btn">
+            <Check size={16} aria-hidden="true" />
+            <span>Return to Marza Stream</span>
+          </a>
+        ) : state ? (
           <button
             type="button"
             className="btn btn--primary bridge-btn"
-            onClick={() => void handleManualPopup()}
+            onClick={() => void handleGoogleSignIn()}
             disabled={status === 'loading'}
           >
             {status === 'loading' ? (
               <>
                 <Loader2 size={16} className="bridge-spin" aria-hidden="true" />
-                <span>Connecting to Google...</span>
+                <span>Waiting for Google...</span>
               </>
             ) : (
               <span>Continue with Google</span>
             )}
           </button>
-        )}
+        ) : null}
       </div>
     </main>
   );
