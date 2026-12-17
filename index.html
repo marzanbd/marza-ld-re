@@ -34,7 +34,7 @@
 
         <nav class="nav-links" aria-label="Primary">
           <a href="#explore">Explore</a>
-          <a href="#providers">Providers</a>
+          <a href="#preview">Desktop App</a>
           <a href="#features">Experience</a>
           <a href="#compare">Compare</a>
           <a href="#faq">FAQ</a>
@@ -55,7 +55,7 @@
     </header>
 
     <main id="top">
-      <!-- Full-Bleed Cinema Hero with Live Rotating Movie Backdrops -->
+      <!-- 1. Full-Bleed Cinema Hero -->
       <section class="cinema-hero" id="download">
         <div class="hero-backdrop-stage" aria-hidden="true">
           <img
@@ -65,7 +65,7 @@
             alt=""
           />
           <img id="heroBackdropB" class="hero-backdrop-img" src="" alt="" />
-          <div class="hero-scrim" />
+          <div class="hero-scrim"></div>
         </div>
 
         <div class="wrap hero-grid">
@@ -120,194 +120,299 @@
         </div>
       </section>
 
-      <!-- Live Interactive OTT Catalog Browser -->
-      <section class="catalog-section" id="explore">
+      <!-- 2. Included Channels Strip (Apple TV+ / Prime Channels Style) -->
+      <section class="channel-strip" id="providers" aria-label="Included streaming providers">
+        <div class="wrap channel-strip-inner">
+          <div class="channel-strip-label">
+            <span class="channel-eyebrow">5 Providers · One Library</span>
+          </div>
+          <div class="channel-pills">
+            <div class="channel-tile">
+              <span class="channel-name">MovieBox</span>
+              <span class="channel-sub">Global &amp; Dubs</span>
+            </div>
+            <div class="channel-tile">
+              <span class="channel-name">4KHDHub</span>
+              <span class="channel-sub">4K Multi-Audio</span>
+            </div>
+            <div class="channel-tile">
+              <span class="channel-name">Dramachi</span>
+              <span class="channel-sub">K-Drama &amp; Anime</span>
+            </div>
+            <div class="channel-tile">
+              <span class="channel-name">DhakaFlix</span>
+              <span class="channel-sub">BDIX High-Speed</span>
+            </div>
+            <div class="channel-tile">
+              <span class="channel-name">CircleFTP</span>
+              <span class="channel-sub">Local BDIX</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Editorial Cinema Shelf (Spotlight + Horizontal OTT Rail) -->
+      <section class="explore-section" id="explore">
         <div class="wrap">
-          <div class="catalog-topbar">
+          <div class="explore-header">
             <div>
               <p class="eyebrow">Explore Tonight</p>
-              <h2 class="section-title">Fresh releases, classics, and binge-worthy series.</h2>
+              <h2 class="section-title">Streaming across your library.</h2>
             </div>
 
-            <nav class="cat-tabs" role="tablist" aria-label="Browse categories">
-              <button type="button" role="tab" aria-selected="true" class="cat-tab active" data-cat="trending">
-                Trending
-              </button>
-              <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="movies">
-                Top Movies
-              </button>
-              <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="series">
-                Hit Series
-              </button>
-              <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="action">
-                Action &amp; Sci-Fi
-              </button>
-            </nav>
+            <div class="explore-controls">
+              <nav class="cat-tabs" role="tablist" aria-label="Browse categories">
+                <button type="button" role="tab" aria-selected="true" class="cat-tab active" data-cat="trending">
+                  Top 10
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="movies">
+                  Movies
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="series">
+                  Series
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="cat-tab" data-cat="action">
+                  Action &amp; Sci-Fi
+                </button>
+              </nav>
+
+              <div class="rail-arrows" aria-label="Scroll catalog">
+                <button type="button" class="rail-btn" id="railPrev" aria-label="Scroll left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+                </button>
+                <button type="button" class="rail-btn" id="railNext" aria-label="Scroll right">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
-          <p class="catalog-hint">Click any title to preview details — watch full-length or download offline inside the Marza Stream Windows app.</p>
-        </div>
-      </section>
-
-      <!-- Supported Providers Strip (Clean Consumer Presentation) -->
-      <section class="section" id="providers">
-        <div class="wrap">
-          <div class="section-header">
-            <p class="eyebrow">Included Providers</p>
-            <h2 class="section-title">Five major providers, seamlessly in one library.</h2>
-            <p class="section-desc">
-              Switch effortlessly between your favorite providers without juggling multiple apps or websites.
-            </p>
+          <!-- Horizontal OTT Poster Rail -->
+          <div class="rail-shell">
+            <div class="catalog-rail" id="catalogRail" aria-live="polite"></div>
           </div>
 
-          <div class="providers-band">
-            <div class="provider-item">
-              <span class="provider-num">01</span>
-              <h3 class="provider-name">MovieBox</h3>
-              <p class="provider-tag">Global Cinema &amp; Regional Dubs</p>
+          <!-- Editorial Spotlight Feature Banner (Updates with Active Category) -->
+          <div class="spotlight-banner" id="spotlightCard" role="button" tabindex="0">
+            <div class="spotlight-media">
+              <img id="spotlightBg" src="https://images.metahub.space/background/large/tt15239678/img" alt="" />
+              <div class="spotlight-scrim"></div>
             </div>
-            <div class="provider-item">
-              <span class="provider-num">02</span>
-              <h3 class="provider-name">4KHDHub</h3>
-              <p class="provider-tag">4K Ultra HD &amp; Multi-Audio</p>
-            </div>
-            <div class="provider-item">
-              <span class="provider-num">03</span>
-              <h3 class="provider-name">Dramachi</h3>
-              <p class="provider-tag">K-Drama, Asian Series &amp; Anime</p>
-            </div>
-            <div class="provider-item">
-              <span class="provider-num">04</span>
-              <h3 class="provider-name">DhakaFlix</h3>
-              <p class="provider-tag">High-Speed Local BDIX Library</p>
-            </div>
-            <div class="provider-item">
-              <span class="provider-num">05</span>
-              <h3 class="provider-name">CircleFTP</h3>
-              <p class="provider-tag">Direct Local BDIX Releases</p>
+            <div class="spotlight-content">
+              <div class="spotlight-kicker">
+                <span class="spotlight-badge">Featured Pick</span>
+                <span class="spotlight-meta" id="spotlightMeta">2024 · ★ 8.5 · Sci-Fi</span>
+              </div>
+              <h3 class="spotlight-title" id="spotlightTitle">Dune: Part Two</h3>
+              <p class="spotlight-desc" id="spotlightDesc">
+                Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.
+              </p>
+              <div class="spotlight-actions">
+                <span class="spotlight-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+                  Preview Details
+                </span>
+                <span class="spotlight-note">Click any poster above to preview</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Real Windows Desktop Showcase -->
+      <!-- 4. Desktop Theater Showcase -->
       <section class="section showcase-section" id="preview">
         <div class="wrap">
-          <div class="section-header centered">
-            <p class="eyebrow">Built for Desktop</p>
-            <h2 class="section-title">A true theater experience on your PC.</h2>
+          <div class="split-header">
+            <div>
+              <p class="eyebrow">Built for Desktop</p>
+              <h2 class="section-title">A dedicated theater crafted for Windows.</h2>
+            </div>
             <p class="section-desc">
-              Clean, fast, distraction-free dark interface crafted for movies and late-night binge sessions.
+              No browser tabs, no pop-ups, no clutter. Launch a sleek dark cinema interface built for effortless browsing and late-night binge sessions.
             </p>
           </div>
 
-          <div class="theater-frame">
+          <div class="theater-stage">
+            <div class="theater-glow" aria-hidden="true"></div>
             <div class="app-window" id="previewTrigger" role="button" tabindex="0" aria-label="Expand Marza Stream desktop interface">
               <img
                 src="./assets/app-preview.jpg"
-                alt="Marza Stream Windows desktop app interface showing featured movie hero, provider bar, and Continue Watching"
+                alt="Marza Stream Windows desktop app showing featured cinema banner, provider rail, and Continue Watching"
               />
+              <span class="zoom-chip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                View Full Screen
+              </span>
             </div>
-            <p class="stage-caption">Click screenshot to view full screen</p>
+
+            <div class="stage-pillars">
+              <div class="stage-pillar">
+                <strong>Unified Home Feed</strong>
+                <span>Trending movies, series &amp; anime curated together</span>
+              </div>
+              <div class="stage-pillar">
+                <strong>Instant Provider Switch</strong>
+                <span>Jump between all 5 providers in one click</span>
+              </div>
+              <div class="stage-pillar">
+                <strong>Built-In 4K Player</strong>
+                <span>Full-screen controls with instant timeline scrubbing</span>
+              </div>
+              <div class="stage-pillar">
+                <strong>Offline Library</strong>
+                <span>Dedicated Downloads tab right beside Favorites</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Real OTT Platform Features -->
-      <section class="section" id="features">
+      <!-- 5. Asymmetric Visual Bento Experience -->
+      <section class="section bento-section" id="features">
         <div class="wrap">
-          <div class="section-header">
-            <p class="eyebrow">The Experience</p>
-            <h2 class="section-title">Everything you expect from a modern OTT platform.</h2>
+          <div class="split-header">
+            <div>
+              <p class="eyebrow">The Experience</p>
+              <h2 class="section-title">Every detail built for real movie lovers.</h2>
+            </div>
+            <p class="section-desc">
+              From instant audio track switching to true offline downloads, everything feels effortless from your very first play.
+            </p>
           </div>
 
-          <div class="ott-features">
-            <article class="ott-feature">
-              <div class="ott-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="20" height="15" x="2" y="4" rx="2" />
-                  <path d="M8 21h8" />
-                  <path d="M12 19v2" />
-                </svg>
+          <div class="bento-grid">
+            <!-- Card 1: 4K & Multi-Audio (7 cols) -->
+            <article class="bento-card bento-wide">
+              <div class="bento-visual audio-vignette" aria-hidden="true">
+                <div class="vignette-bar">
+                  <span class="v-badge v-badge-red">4K ULTRA HD</span>
+                  <span class="v-badge">HDR</span>
+                  <span class="v-badge">60 FPS</span>
+                </div>
+                <div class="audio-tracks-mock">
+                  <div class="audio-track active">
+                    <span class="track-dot"></span>
+                    <span class="track-lang">Bengali Dubbed</span>
+                    <span class="track-fmt">5.1 Surround</span>
+                  </div>
+                  <div class="audio-track">
+                    <span class="track-dot"></span>
+                    <span class="track-lang">Hindi Dubbed</span>
+                    <span class="track-fmt">Dolby Audio</span>
+                  </div>
+                  <div class="audio-track">
+                    <span class="track-dot"></span>
+                    <span class="track-lang">English Original</span>
+                    <span class="track-fmt">CC · Subtitles</span>
+                  </div>
+                </div>
               </div>
-              <h3>4K Ultra HD &amp; Zero-Lag Playback</h3>
-              <p>Enjoy sharp 4K and Full HD streams with instant timeline scrubbing — smooth even on everyday laptops without dedicated graphics cards.</p>
+              <div class="bento-copy">
+                <h3>4K Ultra HD with Bengali, Hindi &amp; English Audio</h3>
+                <p>Switch audio languages and crisp subtitles live inside the player without restarting your movie — smooth even on everyday laptops.</p>
+              </div>
             </article>
 
-            <article class="ott-feature">
-              <div class="ott-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m5 8 6 6" />
-                  <path d="m4 14 6-6 2-3" />
-                  <path d="M2 5h12" />
-                  <path d="M7 2h1" />
-                  <path d="m22 22-5-10-5 10" />
-                  <path d="M14 18h6" />
-                </svg>
+            <!-- Card 2: Offline Downloads (5 cols) -->
+            <article class="bento-card bento-narrow">
+              <div class="bento-visual download-vignette" aria-hidden="true">
+                <div class="dl-mock-card">
+                  <div class="dl-mock-head">
+                    <div>
+                      <div class="dl-mock-title">Dune: Part Two</div>
+                      <div class="dl-mock-sub">1080p Full HD · Dual Audio</div>
+                    </div>
+                    <span class="dl-mock-pct">78%</span>
+                  </div>
+                  <div class="dl-mock-track">
+                    <div class="dl-mock-fill"></div>
+                  </div>
+                  <div class="dl-mock-foot">
+                    <span>14.2 MB/s</span>
+                    <span>Saved to PC · Watch Offline</span>
+                  </div>
+                </div>
               </div>
-              <h3>Bengali, Hindi &amp; English Audio</h3>
-              <p>Switch effortlessly between original audio, Bengali dubs, Hindi dubs, multi-audio tracks, and crisp subtitles right inside the player.</p>
+              <div class="bento-copy">
+                <h3>Download &amp; Watch Offline</h3>
+                <p>Save full movies and series episodes straight to your Downloads folder and play them anytime without internet.</p>
+              </div>
             </article>
 
-            <article class="ott-feature">
-              <div class="ott-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
+            <!-- Card 3: Family-Safe Library (5 cols) -->
+            <article class="bento-card bento-narrow">
+              <div class="bento-visual safety-vignette" aria-hidden="true">
+                <div class="safety-row">
+                  <span class="safety-check">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Adult Content Blocked</span>
+                  <span class="safety-state">Always On</span>
+                </div>
+                <div class="safety-row">
+                  <span class="safety-check">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Low-Quality CAM Rips</span>
+                  <span class="safety-state">Filtered</span>
+                </div>
+                <div class="safety-row">
+                  <span class="safety-check">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Clean Home &amp; Search</span>
+                  <span class="safety-state">Family Ready</span>
+                </div>
               </div>
-              <h3>Download &amp; Watch Offline</h3>
-              <p>Save full movies and series episodes directly to your PC with live download tracking, and play them anytime without internet.</p>
+              <div class="bento-copy">
+                <h3>Family-Safe Viewing by Default</h3>
+                <p>Built-in filtering keeps adult titles and blurry cam rips away from your home screen, search bar, and recommendations.</p>
+              </div>
             </article>
 
-            <article class="ott-feature">
-              <div class="ott-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
+            <!-- Card 4: Continue Watching & Seamless Updates (7 cols) -->
+            <article class="bento-card bento-wide">
+              <div class="bento-visual resume-vignette" aria-hidden="true">
+                <div class="resume-mock-list">
+                  <div class="resume-mock-item">
+                    <div class="resume-meta">
+                      <strong>Interstellar</strong>
+                      <span>01:14:22 / 02:49:00</span>
+                    </div>
+                    <div class="resume-track"><div class="resume-fill" style="width: 46%;"></div></div>
+                  </div>
+                  <div class="resume-mock-item">
+                    <div class="resume-meta">
+                      <strong>Breaking Bad · S05 E14</strong>
+                      <span>37:10 / 47:50</span>
+                    </div>
+                    <div class="resume-track"><div class="resume-fill" style="width: 78%;"></div></div>
+                  </div>
+                </div>
+                <div class="update-pill-mock">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Auto-Update Ready · 1-Click Upgrade Inside App</span>
+                </div>
               </div>
-              <h3>Smart Continue Watching</h3>
-              <p>Close the app mid-movie and come back tomorrow — Marza Stream resumes from the exact episode and second you left off.</p>
-            </article>
-
-            <article class="ott-feature">
-              <div class="ott-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
+              <div class="bento-copy">
+                <h3>Smart Continue Watching &amp; One-Click Updates</h3>
+                <p>Pick up from the exact episode and second you left off, and get every new release cleanly inside the app without hunting for installers.</p>
               </div>
-              <h3>Family-Safe Viewing</h3>
-              <p>Strict built-in filtering keeps adult content and low-quality cam rips out of your home feed, search results, and recommendations.</p>
-            </article>
-
-            <article class="ott-feature">
-              <div class="ott-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                  <path d="M3 3v5h5" />
-                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-                  <path d="M16 16h5v5" />
-                </svg>
-              </div>
-              <h3>Seamless In-App Updates</h3>
-              <p>Never hunt for new installers manually. Whenever a new version launches, update cleanly inside the app with a single click.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Comparison Matrix -->
+      <!-- 6. Editorial Comparison Matrix -->
       <section class="section" id="compare">
         <div class="wrap">
-          <div class="section-header">
-            <p class="eyebrow">Side by Side</p>
-            <h2 class="section-title">Marza Stream vs MovieBox &amp; Other OTT Platforms.</h2>
+          <div class="split-header">
+            <div>
+              <p class="eyebrow">Side by Side</p>
+              <h2 class="section-title">Why viewers switch to Marza Stream.</h2>
+            </div>
             <p class="section-desc">
-              See why viewers switch to one dedicated desktop cinema app.
+              One focused Windows cinema app compared against MovieBox and fragmented OTT subscriptions.
             </p>
           </div>
 
@@ -356,7 +461,7 @@
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      Fast &amp; lightweight desktop app
+                      Fast, lightweight desktop app
                     </span>
                   </td>
                   <td class="cell-muted">Mobile-focused / Web only</td>
@@ -367,7 +472,7 @@
                   <td class="col-marza">
                     <span class="cell-yes">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      5 Providers in one app
+                      5 Providers in one library
                     </span>
                   </td>
                   <td class="cell-muted">Single catalog only</td>
@@ -434,15 +539,15 @@
         </div>
       </section>
 
-      <!-- Classic OTT FAQ Accordion -->
+      <!-- 7. Split Sticky FAQ -->
       <section class="section" id="faq">
         <div class="wrap">
           <div class="faq-layout">
-            <div>
+            <div class="faq-sticky">
               <p class="eyebrow">Questions</p>
-              <h2 class="section-title">Frequently asked questions.</h2>
+              <h2 class="section-title">Everything you need to know.</h2>
               <p class="section-desc">
-                Quick answers about installing, watching offline, audio languages, and upcoming platforms.
+                Quick answers about installing on Windows, downloading offline, dubbed audio, and upcoming Android support.
               </p>
             </div>
 
@@ -483,7 +588,7 @@
                   <span class="faq-plus" aria-hidden="true">+</span>
                 </button>
                 <div class="faq-a">
-                  <p>Yes. Marza Stream is built to be lightweight with a built-in cinema video engine, so 1080p and 4K playback stays smooth with low CPU and memory usage on Windows 10 and Windows 11.</p>
+                  <p>Yes. Marza Stream is built to stay lightweight on Windows 10 and Windows 11, so 1080p and 4K playback stays smooth with low CPU and memory usage.</p>
                 </div>
               </div>
 
@@ -503,7 +608,7 @@
                   <span class="faq-plus" aria-hidden="true">+</span>
                 </button>
                 <div class="faq-a">
-                  <p>The Windows desktop app is available now. Our Android version is currently in development and will be released here soon.</p>
+                  <p>The Windows desktop app is available now. Our Android version is currently in development and will be released right here soon.</p>
                 </div>
               </div>
             </div>
@@ -511,14 +616,14 @@
         </div>
       </section>
 
-      <!-- Final Download Band -->
-      <section class="section final-band-section">
+      <!-- 8. Full-Bleed Closing Cinema CTA -->
+      <section class="closing-cta-section">
         <div class="wrap">
-          <div class="final-cta-band">
-            <div>
-              <p class="eyebrow" style="margin-bottom: 10px;">Get Started</p>
-              <h2>Start streaming on Windows in 60 seconds.</h2>
-              <p>All five providers, 4K playback, regional dubs, and offline downloads — in one clean installer.</p>
+          <div class="closing-cta-card">
+            <div class="closing-copy">
+              <p class="eyebrow">Ready to Watch</p>
+              <h2>Your private cinema on Windows is one click away.</h2>
+              <p>Five providers, 4K playback, regional dubs, and offline downloads — ready in 60 seconds.</p>
             </div>
             <div class="cta-row" style="margin-bottom: 0;">
               <a
@@ -530,6 +635,10 @@
                 </svg>
                 <span class="js-download-label">Download for Windows</span>
               </a>
+              <span class="btn-secondary" aria-disabled="true">
+                <span>Android</span>
+                <span class="btn-secondary-tag">Coming Soon</span>
+              </span>
             </div>
           </div>
         </div>
@@ -549,7 +658,7 @@
         </div>
         <div class="footer-links">
           <a href="#explore">Explore</a>
-          <a href="#providers">Providers</a>
+          <a href="#preview">Desktop App</a>
           <a href="#compare">Compare</a>
           <a href="#faq">FAQ</a>
           <a href="https://github.com/marzanbd/marza-ld-re/releases" target="_blank" rel="noreferrer">Releases</a>
@@ -557,7 +666,7 @@
       </div>
     </footer>
 
-    <!-- Interactive Movie Preview Modal (Real OTT Browse Experience) -->
+    <!-- Interactive Movie Preview Modal -->
     <div class="modal-backdrop" id="movieModal" aria-hidden="true" role="dialog" aria-modal="true">
       <div class="movie-modal">
         <button type="button" class="modal-close" id="movieModalClose" aria-label="Close preview">
@@ -568,7 +677,7 @@
         </button>
         <div class="movie-modal-hero">
           <img id="modalBackdrop" src="" alt="" />
-          <div class="movie-modal-scrim" />
+          <div class="movie-modal-scrim"></div>
         </div>
         <div class="movie-modal-body">
           <h3 id="modalTitle"></h3>

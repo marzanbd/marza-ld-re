@@ -181,9 +181,18 @@
     slideTimer = window.setInterval(() => showSlide(slideIdx + 1), 6500);
   }
 
-  // Interactive OTT Catalog Grid & Preview Modal
-  const catalogGrid = document.getElementById('catalogGrid');
+  // Horizontal OTT Rail, Spotlight Card & Preview Modal
+  const catalogRail = document.getElementById('catalogRail');
+  const railPrev = document.getElementById('railPrev');
+  const railNext = document.getElementById('railNext');
   const catTabs = document.querySelectorAll('.cat-tab');
+
+  const spotlightCard = document.getElementById('spotlightCard');
+  const spotlightBg = document.getElementById('spotlightBg');
+  const spotlightMeta = document.getElementById('spotlightMeta');
+  const spotlightTitle = document.getElementById('spotlightTitle');
+  const spotlightDesc = document.getElementById('spotlightDesc');
+
   const modal = document.getElementById('movieModal');
   const modalClose = document.getElementById('movieModalClose');
   const modalBackdrop = document.getElementById('modalBackdrop');
@@ -198,9 +207,30 @@
     action: FALLBACK_ITEMS.filter((x) => (x.genres || []).some((g) => /action|sci-fi|thriller/i.test(g))),
   };
   let activeCat = 'trending';
+  let activeSpotlight = FALLBACK_ITEMS[0];
+
+  function updateSpotlight(item) {
+    if (!item) return;
+    activeSpotlight = item;
+    if (spotlightBg) spotlightBg.src = item.bg || item.poster;
+    if (spotlightTitle) spotlightTitle.textContent = item.name;
+    if (spotlightMeta) {
+      spotlightMeta.textContent = [
+        item.year,
+        item.rating ? `★ ${item.rating}` : '',
+        ...(item.genres || []).slice(0, 2),
+      ]
+        .filter(Boolean)
+        .join(' · ');
+    }
+    if (spotlightDesc) {
+      spotlightDesc.textContent =
+        item.description || 'Stream in up to 4K Ultra HD or download offline inside the Marza Stream Windows app.';
+    }
+  }
 
   function openMovieModal(item) {
-    if (!modal) return;
+    if (!modal || !item) return;
     if (modalBackdrop) modalBackdrop.src = item.bg || item.poster;
     if (modalTitle) modalTitle.textContent = item.name;
     if (modalMeta) {
@@ -234,15 +264,28 @@
 
   function renderCatalog(catKey) {
     activeCat = catKey;
-    const list = (buckets[catKey] && buckets[catKey].length ? buckets[catKey] : buckets.trending).slice(0, 12);
-    if (!catalogGrid) return;
-    catalogGrid.innerHTML = '';
+    const isRanked = catKey === 'trending';
+    const list = (buckets[catKey] && buckets[catKey].length ? buckets[catKey] : buckets.trending).slice(0, isRanked ? 10 : 14);
+    if (!catalogRail) return;
+    catalogRail.innerHTML = '';
+    catalogRail.scrollLeft = 0;
 
-    list.forEach((item) => {
+    if (list[0]) updateSpotlight(list[0]);
+
+    list.forEach((item, idx) => {
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = 'ott-poster-card';
+      card.className = `ott-poster-card${isRanked ? ' is-ranked' : ''}`;
       card.addEventListener('click', () => openMovieModal(item));
+      card.addEventListener('mouseenter', () => updateSpotlight(item));
+
+      if (isRanked) {
+        const rank = document.createElement('span');
+        rank.className = 'ott-rank-num';
+        rank.setAttribute('aria-hidden', 'true');
+        rank.textContent = String(idx + 1);
+        card.appendChild(rank);
+      }
 
       const media = document.createElement('div');
       media.className = 'ott-poster-media';
@@ -282,7 +325,28 @@
       card.appendChild(media);
       card.appendChild(title);
       card.appendChild(sub);
-      catalogGrid.appendChild(card);
+      catalogRail.appendChild(card);
+    });
+  }
+
+  if (railPrev && catalogRail) {
+    railPrev.addEventListener('click', () => {
+      catalogRail.scrollBy({ left: -640, behavior: 'smooth' });
+    });
+  }
+  if (railNext && catalogRail) {
+    railNext.addEventListener('click', () => {
+      catalogRail.scrollBy({ left: 640, behavior: 'smooth' });
+    });
+  }
+
+  if (spotlightCard) {
+    spotlightCard.addEventListener('click', () => openMovieModal(activeSpotlight));
+    spotlightCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMovieModal(activeSpotlight);
+      }
     });
   }
 
@@ -335,13 +399,13 @@
         if (series[i]) interleaved.push(series[i]);
       }
 
-      if (interleaved.length) buckets.trending = interleaved.slice(0, 12);
-      if (movies.length) buckets.movies = movies.slice(0, 12);
-      if (series.length) buckets.series = series.slice(0, 12);
+      if (interleaved.length) buckets.trending = interleaved.slice(0, 10);
+      if (movies.length) buckets.movies = movies.slice(0, 14);
+      if (series.length) buckets.series = series.slice(0, 14);
       const actionPool = [...movies, ...series].filter((x) =>
         x.genres.some((g) => /action|sci-fi|adventure|thriller/i.test(g))
       );
-      if (actionPool.length) buckets.action = actionPool.slice(0, 12);
+      if (actionPool.length) buckets.action = actionPool.slice(0, 14);
 
       renderCatalog(activeCat);
 
