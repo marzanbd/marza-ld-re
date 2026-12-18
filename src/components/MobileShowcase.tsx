@@ -68,7 +68,7 @@ export function MobileShowcase() {
                 <Download size={17} strokeWidth={2} aria-hidden="true" />
                 <span>Download Android APK · 4.6 MB</span>
               </a>
-              <span className="mobile-meta-note">Android 8.0+ · Signed Release v1.0.0 · 100% Free</span>
+              <span className="mobile-meta-note">Android 8.0+ · Signed Release v1.0.1 · 100% Free</span>
             </div>
           </div>
         </div>
