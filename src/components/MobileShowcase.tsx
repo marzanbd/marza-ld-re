@@ -5,7 +5,7 @@ const ANDROID_POINTS = [
   {
     icon: Sparkles,
     title: 'Native 60/120fps Kotlin & Compose',
-    detail: 'Zero webview lag. Instant poster scrolling, R8-compiled into a lightweight 4.6 MB APK.',
+    detail: 'Zero webview lag. Instant poster scrolling, R8-compiled into a lightweight 4.1 MB APK.',
   },
   {
     icon: Smartphone,
@@ -66,9 +66,9 @@ export function MobileShowcase() {
             <div className="mobile-cta-row">
               <a href={ANDROID_DOWNLOAD_URL} className="btn btn--primary">
                 <Download size={17} strokeWidth={2} aria-hidden="true" />
-                <span>Download Android APK · 4.6 MB</span>
+                <span>Download Android APK · 4.1 MB</span>
               </a>
-              <span className="mobile-meta-note">Android 8.0+ · Signed Release v1.0.1 · 100% Free</span>
+              <span className="mobile-meta-note">Android 8.0+ · Signed Release v1.0.2 · 100% Free</span>
             </div>
           </div>
         </div>
