@@ -7,7 +7,9 @@ import type {
 } from '../types/catalog';
 
 export const RELEASE_REPO = 'marzanbd/marza-ld-re';
-export const FALLBACK_DOWNLOAD_URL = `https://github.com/${RELEASE_REPO}/releases/latest/download/Marza-Stream-Setup.exe`;
+export const CLOUDFLARE_MANIFEST_URL = 'https://marza-releases.johnsmith68268.workers.dev/manifest.json';
+export const FALLBACK_DOWNLOAD_URL = 'https://marza-releases.johnsmith68268.workers.dev/download/Marza-Stream-Setup.exe';
+export const ANDROID_DOWNLOAD_URL = 'https://marza-releases.johnsmith68268.workers.dev/download/Marza-Stream.apk';
 export const CINEMETA_BASE = 'https://v3-cinemeta.strem.io';
 
 export const FALLBACK_ITEMS: CatalogItem[] = [

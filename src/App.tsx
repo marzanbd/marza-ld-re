@@ -8,6 +8,7 @@ import { DesktopShowcase } from './components/DesktopShowcase';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { LightboxModal } from './components/LightboxModal';
+import { MobileShowcase } from './components/MobileShowcase';
 import { MovieModal } from './components/MovieModal';
 import { Navbar } from './components/Navbar';
 import { OfflineStatement } from './components/OfflineStatement';
@@ -34,6 +35,7 @@ export function App() {
         <CinemaHero slides={heroSlides} release={release} />
         <CatalogSection buckets={buckets} onSelect={setSelectedTitle} />
         <DesktopShowcase onOpenLightbox={() => setLightboxOpen(true)} />
+        <MobileShowcase />
         <ProvidersSection />
         <OfflineStatement downloadUrl={release.downloadUrl} />
         <CompareSection />

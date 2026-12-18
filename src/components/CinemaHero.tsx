@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Pause, Play, Smartphone } from 'lucide-react';
+import { ANDROID_DOWNLOAD_URL } from '../data/siteData';
 import type { CatalogItem, ReleaseInfo } from '../types/catalog';
 
 interface CinemaHeroProps {
@@ -62,19 +63,14 @@ export function CinemaHero({ slides, release }: CinemaHeroProps) {
               <span>{downloadLabel}</span>
             </a>
 
-            <button
-              type="button"
-              className="btn btn--ghost"
-              disabled
-              aria-disabled="true"
-            >
+            <a href={ANDROID_DOWNLOAD_URL} className="btn btn--ghost">
               <Smartphone size={16} strokeWidth={1.9} aria-hidden="true" />
-              <span>Android coming soon</span>
-            </button>
+              <span>Download Android APK</span>
+            </a>
           </div>
 
           <p className="hero-free-note">
-            100% free platform for Windows 10 and 11, no subscription and no credit card.
+            100% free platform for Windows and Android, no subscription and no credit card.
           </p>
         </div>
 

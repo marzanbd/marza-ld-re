@@ -1,4 +1,5 @@
 import { Download, Smartphone } from 'lucide-react';
+import { ANDROID_DOWNLOAD_URL } from '../data/siteData';
 import type { ReleaseInfo } from '../types/catalog';
 
 interface ClosingSplitProps {
@@ -13,9 +14,9 @@ export function ClosingSplit({ release, onOpenLightbox }: ClosingSplitProps) {
     <section className="section-block section-close" aria-labelledby="close-heading">
       <div className="container close-split">
         <div className="close-copy">
-          <h2 id="close-heading">Watch on Windows tonight</h2>
+          <h2 id="close-heading">Watch on Windows & Android tonight</h2>
           <p className="lead">
-            Install once for all five providers, multi-audio playback, and offline downloads.
+            Install once for multi-provider streaming, live audio switching, cloud sync, and offline downloads — completely free.
           </p>
 
           <div className="close-actions">
@@ -24,10 +25,10 @@ export function ClosingSplit({ release, onOpenLightbox }: ClosingSplitProps) {
               <span>{label}</span>
             </a>
 
-            <button type="button" className="btn btn--ghost" disabled aria-disabled="true">
+            <a href={ANDROID_DOWNLOAD_URL} className="btn btn--ghost">
               <Smartphone size={16} strokeWidth={1.9} aria-hidden="true" />
-              <span>Android coming soon</span>
-            </button>
+              <span>Download Android APK</span>
+            </a>
           </div>
         </div>
 
@@ -39,10 +40,10 @@ export function ClosingSplit({ release, onOpenLightbox }: ClosingSplitProps) {
             aria-label="Inspect Marza Stream desktop window"
           >
             <img
-              src="./assets/app-preview.jpg"
-              alt=""
-              width={1920}
-              height={1032}
+              src="./assets/ecosystem-hero.jpg"
+              alt="Marza Stream running on Windows laptop and Android smartphone"
+              width={1408}
+              height={768}
               decoding="async"
             />
           </button>
