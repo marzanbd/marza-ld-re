@@ -24,22 +24,26 @@ interface GitHubReleaseResponse {
 
 export function useLatestRelease(): ReleaseInfo {
   const [release, setRelease] = useState<ReleaseInfo>({
-    tag: 'v1.0.7',
+    tag: '',
     downloadUrl: FALLBACK_DOWNLOAD_URL,
-    sizeLabel: '61.0\u00a0MB',
+    sizeLabel: '',
   });
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
+    const signal = () => AbortSignal.any([controller.signal, AbortSignal.timeout(6000)]);
+    const validTag = (tag: string) => /^v?[0-9]+[.][0-9]+[.][0-9]+$/.test(tag);
     async function load() {
       // Primary: Cloudflare R2 global edge manifest
       try {
-        const cfRes = await fetch(CLOUDFLARE_MANIFEST_URL, { headers: { Accept: 'application/json' } });
+        const cfRes = await fetch(CLOUDFLARE_MANIFEST_URL, { signal: signal(), redirect: 'error', headers: { Accept: 'application/json' } });
         if (cfRes.ok) {
           const data = (await cfRes.json()) as CloudflareManifest;
-          if (!cancelled && data.windows?.url) {
+          if (!cancelled && data.windows?.url === FALLBACK_DOWNLOAD_URL) {
             const tag = String(data.windows.tag || data.windows.version || '').trim();
-            const sizeLabel = data.windows.size
+            if (!validTag(tag)) throw new Error("Invalid version");
+            const sizeLabel = data.windows.size && Number.isSafeInteger(data.windows.size) && data.windows.size > 0
               ? `${(data.windows.size / (1024 * 1024)).toFixed(1)}\u00a0MB`
               : '';
             setRelease({
@@ -56,6 +60,7 @@ export function useLatestRelease(): ReleaseInfo {
 
       try {
         const res = await fetch(`https://api.github.com/repos/${RELEASE_REPO}/releases/latest`, {
+          signal: signal(), redirect: 'error',
           headers: { Accept: 'application/vnd.github+json' },
         });
         if (!res.ok) return;
@@ -63,10 +68,13 @@ export function useLatestRelease(): ReleaseInfo {
         if (cancelled) return;
         const tag = String(data.tag_name ?? '').trim();
         const assets = Array.isArray(data.assets) ? data.assets : [];
-        const exe =
-          assets.find((a) => /setup.*\.exe$/i.test(a.name ?? '')) ??
-          assets.find((a) => /\.exe$/i.test(a.name ?? ''));
-        const sizeLabel = exe?.size ? `${(exe.size / (1024 * 1024)).toFixed(1)}\u00a0MB` : '';
+        if (!validTag(tag)) return;
+        const base = 'https://github.com/' + RELEASE_REPO + '/releases/download/' + tag + '/';
+        const exe = assets.find(a => a?.browser_download_url === base + 'Marza-Stream-Setup.exe' ||
+          a?.browser_download_url === base + 'Marza-Stream-Setup-' + tag.replace(/^v/, '') + '.exe');
+        if (!exe || cancelled) return;
+        const sizeLabel = exe.size && Number.isSafeInteger(exe.size) && exe.size > 0
+          ? (exe.size / 1048576).toFixed(1) + ' MB' : '';
         setRelease({
           tag,
           downloadUrl: exe?.browser_download_url ?? FALLBACK_DOWNLOAD_URL,
@@ -79,6 +87,7 @@ export function useLatestRelease(): ReleaseInfo {
     void load();
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, []);
 

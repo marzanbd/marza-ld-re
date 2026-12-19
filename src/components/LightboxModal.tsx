@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useDialog } from '../hooks/useDialog';
 import { X } from 'lucide-react';
 
 interface LightboxModalProps {
@@ -7,20 +7,14 @@ interface LightboxModalProps {
 }
 
 export function LightboxModal({ open, onClose }: LightboxModalProps) {
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+  const dialog = useDialog(open, onClose);
 
   if (!open) return null;
 
   return (
     <div
       className="lightbox-backdrop"
+      ref={dialog}
       role="dialog"
       aria-modal="true"
       aria-label="Marza Stream full-screen preview"

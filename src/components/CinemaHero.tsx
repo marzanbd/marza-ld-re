@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Download, Pause, Play, Smartphone } from 'lucide-react';
-import { ANDROID_DOWNLOAD_URL } from '../data/siteData';
+import { Pause, Play } from 'lucide-react';
+import type { DetectedOS } from '../hooks/useDetectedPlatform';
 import type { CatalogItem, ReleaseInfo } from '../types/catalog';
+import { PlatformDownloadButtons } from './PlatformIcons';
 
 interface CinemaHeroProps {
   slides: CatalogItem[];
   release: ReleaseInfo;
+  os: DetectedOS;
 }
 
-export function CinemaHero({ slides, release }: CinemaHeroProps) {
+export function CinemaHero({ slides, release, os }: CinemaHeroProps) {
   const [index, setIndex] = useState(0);
   const [pausedByUser, setPausedByUser] = useState(false);
   const [hoveredOrFocused, setHoveredOrFocused] = useState(false);
@@ -25,9 +27,12 @@ export function CinemaHero({ slides, release }: CinemaHeroProps) {
     return () => window.clearInterval(id);
   }, [isPaused, slides.length]);
 
-  const downloadLabel = release.tag
-    ? `Download Free (${release.tag})`
-    : 'Download Free for Windows';
+  const detectedHint =
+    os === 'android'
+      ? 'Android detected · Download APK or grab Windows desktop too.'
+      : os === 'windows'
+        ? 'Windows detected · 100% free with no subscription or credit card.'
+        : '100% free platform for Windows and Android, no subscription and no credit card.';
 
   return (
     <section
@@ -54,24 +59,12 @@ export function CinemaHero({ slides, release }: CinemaHeroProps) {
         <div className="hero-copy">
           <h1 className="hero-title">Movies, series and anime, completely free.</h1>
           <p className="lead hero-lead">
-            4K playback on Windows with Bengali or Hindi dubs and offline downloads.
+            4K playback on Windows &amp; Android with Bengali or Hindi dubs and offline downloads.
           </p>
 
-          <div className="hero-actions">
-            <a href={release.downloadUrl} className="btn btn--primary">
-              <Download size={17} strokeWidth={2} aria-hidden="true" />
-              <span>{downloadLabel}</span>
-            </a>
+          <PlatformDownloadButtons os={os} release={release} className="hero-actions" />
 
-            <a href={ANDROID_DOWNLOAD_URL} className="btn btn--ghost">
-              <Smartphone size={16} strokeWidth={1.9} aria-hidden="true" />
-              <span>Download Android APK</span>
-            </a>
-          </div>
-
-          <p className="hero-free-note">
-            100% free platform for Windows and Android, no subscription and no credit card.
-          </p>
+          <p className="hero-free-note">{detectedHint}</p>
         </div>
 
         {active && (

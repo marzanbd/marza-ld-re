@@ -10,7 +10,10 @@ export function Footer({ release }: FooterProps) {
     <footer className="site-footer">
       <div className="container footer-colophon">
         <div className="footer-main">
-          <span className="footer-wordmark">Marza Stream</span>
+          <span className="footer-brand">
+            <img src="/marza-logo-512.png" alt="" className="footer-logo" width={28} height={28} />
+            <span className="footer-wordmark">Marza Stream</span>
+          </span>
           <p className="footer-note">
             Desktop cinema application for Windows 10 and Windows 11. Built for fast local playback, multi-audio switching, and offline downloads.
             {release.tag ? ` Current release ${release.tag}.` : ''}

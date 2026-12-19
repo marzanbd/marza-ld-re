@@ -13,6 +13,7 @@ import { MovieModal } from './components/MovieModal';
 import { Navbar } from './components/Navbar';
 import { OfflineStatement } from './components/OfflineStatement';
 import { ProvidersSection } from './components/ProvidersSection';
+import { useDetectedPlatform } from './hooks/useDetectedPlatform';
 import { useLatestRelease } from './hooks/useLatestRelease';
 import { useLiveCatalog } from './hooks/useLiveCatalog';
 import type { CatalogItem } from './types/catalog';
@@ -22,6 +23,11 @@ export function App() {
     return <DesktopAuthBridge />;
   }
 
+  return <Landing />;
+}
+
+function Landing() {
+  const os = useDetectedPlatform();
   const release = useLatestRelease();
   const { buckets, heroSlides } = useLiveCatalog();
   const [selectedTitle, setSelectedTitle] = useState<CatalogItem | null>(null);
@@ -29,18 +35,18 @@ export function App() {
 
   return (
     <>
-      <Navbar downloadUrl={release.downloadUrl} />
+      <Navbar downloadUrl={release.downloadUrl} os={os} />
 
       <main id="top">
-        <CinemaHero slides={heroSlides} release={release} />
+        <CinemaHero slides={heroSlides} release={release} os={os} />
         <CatalogSection buckets={buckets} onSelect={setSelectedTitle} />
         <DesktopShowcase onOpenLightbox={() => setLightboxOpen(true)} />
-        <MobileShowcase />
+        <MobileShowcase os={os} />
         <ProvidersSection />
-        <OfflineStatement downloadUrl={release.downloadUrl} />
+        <OfflineStatement downloadUrl={release.downloadUrl} os={os} />
         <CompareSection />
         <FaqSection />
-        <ClosingSplit release={release} onOpenLightbox={() => setLightboxOpen(true)} />
+        <ClosingSplit release={release} os={os} onOpenLightbox={() => setLightboxOpen(true)} />
       </main>
 
       <Footer release={release} />

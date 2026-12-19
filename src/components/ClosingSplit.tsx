@@ -1,35 +1,24 @@
-import { Download, Smartphone } from 'lucide-react';
-import { ANDROID_DOWNLOAD_URL } from '../data/siteData';
+import type { DetectedOS } from '../hooks/useDetectedPlatform';
 import type { ReleaseInfo } from '../types/catalog';
+import { PlatformDownloadButtons } from './PlatformIcons';
 
 interface ClosingSplitProps {
   release: ReleaseInfo;
+  os: DetectedOS;
   onOpenLightbox: () => void;
 }
 
-export function ClosingSplit({ release, onOpenLightbox }: ClosingSplitProps) {
-  const label = release.tag ? `Download ${release.tag}` : 'Download for Windows';
-
+export function ClosingSplit({ release, os, onOpenLightbox }: ClosingSplitProps) {
   return (
     <section className="section-block section-close" aria-labelledby="close-heading">
       <div className="container close-split">
         <div className="close-copy">
-          <h2 id="close-heading">Watch on Windows & Android tonight</h2>
+          <h2 id="close-heading">Watch on Windows &amp; Android tonight</h2>
           <p className="lead">
             Install once for multi-provider streaming, live audio switching, cloud sync, and offline downloads — completely free.
           </p>
 
-          <div className="close-actions">
-            <a href={release.downloadUrl} className="btn btn--primary">
-              <Download size={17} strokeWidth={2} aria-hidden="true" />
-              <span>{label}</span>
-            </a>
-
-            <a href={ANDROID_DOWNLOAD_URL} className="btn btn--ghost">
-              <Smartphone size={16} strokeWidth={1.9} aria-hidden="true" />
-              <span>Download Android APK</span>
-            </a>
-          </div>
+          <PlatformDownloadButtons os={os} release={release} className="close-actions" />
         </div>
 
         <div className="close-visual">

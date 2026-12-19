@@ -54,14 +54,22 @@ export function useLiveCatalog(): LiveCatalogState {
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
+    async function catalog(type: string): Promise<CinemetaResponse> {
+      try {
+        const response = await fetch(CINEMETA_BASE + '/catalog/' + type + '/top.json', {
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]),
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data?.metas)) return { metas: data.metas.filter(Boolean) };
+        }
+      } catch { /* Each row has its own fallback. */ }
+      return { metas: [] };
+    }
     async function load() {
       try {
-        const [movieRes, seriesRes] = await Promise.all([
-          fetch(`${CINEMETA_BASE}/catalog/movie/top.json`),
-          fetch(`${CINEMETA_BASE}/catalog/series/top.json`),
-        ]);
-        const movieData = movieRes.ok ? ((await movieRes.json()) as CinemetaResponse) : { metas: [] };
-        const seriesData = seriesRes.ok ? ((await seriesRes.json()) as CinemetaResponse) : { metas: [] };
+        const [movieData, seriesData] = await Promise.all([catalog('movie'), catalog('series')]);
         if (cancelled) return;
 
         const movies = (movieData.metas ?? [])
@@ -103,6 +111,7 @@ export function useLiveCatalog(): LiveCatalogState {
     void load();
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, []);
 

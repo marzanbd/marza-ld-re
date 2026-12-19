@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#E50914"/>
-  <path d="M24 18.5v27c0 1.4 1.5 2.2 2.7 1.5l22.2-13.5c1.1-.7 1.1-2.3 0-3L26.7 17c-1.2-.7-2.7.1-2.7 1.5z" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <radialGradient id="glow" cx="52%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#E50914" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#6A0007" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" rx="22" fill="#000000"/>
+  <rect width="108" height="108" rx="22" fill="url(#glow)"/>
+  <path d="M27,37.4 H34.7 L44,53.2 L54,37.4 L81,54 L54,70.6 V48.8 L44,65.3 L33.75,48.3 V70.6 H27 Z" fill="#F0060B"/>
 </svg>

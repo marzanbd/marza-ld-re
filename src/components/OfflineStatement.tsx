@@ -1,10 +1,14 @@
-import { Download } from 'lucide-react';
+import { ANDROID_DOWNLOAD_URL } from '../data/siteData';
+import type { DetectedOS } from '../hooks/useDetectedPlatform';
+import { AndroidIcon, WindowsIcon } from './PlatformIcons';
 
 interface OfflineStatementProps {
   downloadUrl: string;
+  os: DetectedOS;
 }
 
-export function OfflineStatement({ downloadUrl }: OfflineStatementProps) {
+export function OfflineStatement({ downloadUrl, os }: OfflineStatementProps) {
+  const isAndroid = os === 'android';
   return (
     <section className="section-block section-statement" aria-labelledby="offline-heading">
       <div className="container">
@@ -14,11 +18,11 @@ export function OfflineStatement({ downloadUrl }: OfflineStatementProps) {
 
         <div className="statement-foot">
           <p className="statement-copy">
-            Zero monthly fees and no paid VIP tiers. Stream in 4K Ultra HD or save full movies and series episodes straight to your Windows Downloads folder.
+            Zero monthly fees and no paid VIP tiers. Stream in 4K Ultra HD or save full movies and series episodes straight to your Windows or Android Downloads.
           </p>
-          <a href={downloadUrl} className="btn btn--primary">
-            <Download size={16} strokeWidth={1.9} aria-hidden="true" />
-            <span>Download free</span>
+          <a href={isAndroid ? ANDROID_DOWNLOAD_URL : downloadUrl} className="btn btn--primary btn--os">
+            {isAndroid ? <AndroidIcon size={16} /> : <WindowsIcon size={15} />}
+            <span>{isAndroid ? 'Download for Android' : 'Download for Windows'}</span>
           </a>
         </div>
       </div>

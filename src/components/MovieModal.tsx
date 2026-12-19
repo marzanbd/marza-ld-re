@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useDialog } from '../hooks/useDialog';
 import { Download, X } from 'lucide-react';
 import type { CatalogItem } from '../types/catalog';
 
@@ -9,20 +9,14 @@ interface MovieModalProps {
 }
 
 export function MovieModal({ item, downloadUrl, onClose }: MovieModalProps) {
-  useEffect(() => {
-    if (!item) return undefined;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [item, onClose]);
+  const dialog = useDialog(!!item, onClose);
 
   if (!item) return null;
 
   return (
     <div
       className="modal-backdrop"
+      ref={dialog}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"

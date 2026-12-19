@@ -1,5 +1,7 @@
-import { Download, ShieldCheck, Smartphone, Sparkles, WifiOff } from 'lucide-react';
+import { ShieldCheck, Smartphone, Sparkles, WifiOff } from 'lucide-react';
 import { ANDROID_DOWNLOAD_URL } from '../data/siteData';
+import type { DetectedOS } from '../hooks/useDetectedPlatform';
+import { AndroidIcon } from './PlatformIcons';
 
 const ANDROID_POINTS = [
   {
@@ -24,7 +26,7 @@ const ANDROID_POINTS = [
   },
 ];
 
-export function MobileShowcase() {
+export function MobileShowcase({ os }: { os: DetectedOS }) {
   return (
     <section className="section-block section-mobile" id="android" aria-labelledby="android-heading">
       <div className="container">
@@ -64,11 +66,14 @@ export function MobileShowcase() {
             </ul>
 
             <div className="mobile-cta-row">
-              <a href={ANDROID_DOWNLOAD_URL} className="btn btn--primary">
-                <Download size={17} strokeWidth={2} aria-hidden="true" />
-                <span>Download Android APK · 4.1 MB</span>
+              <a
+                href={ANDROID_DOWNLOAD_URL}
+                className={`btn ${os === 'android' ? 'btn--primary' : 'btn--ghost'} btn--os`}
+              >
+                <AndroidIcon size={17} />
+                <span>Download for Android · 4.1 MB</span>
               </a>
-              <span className="mobile-meta-note">Android 8.0+ · Signed Release v1.0.2 · 100% Free</span>
+              <span className="mobile-meta-note">Android 8.0+ · Nickname v2.0.0 · 100% Free</span>
             </div>
           </div>
         </div>
