@@ -7,7 +7,7 @@ const ANDROID_POINTS = [
   {
     icon: Sparkles,
     title: 'Native 60/120fps Kotlin & Compose',
-    detail: 'Zero webview lag. Instant poster scrolling, R8-compiled into a 9.9 MB APK with built-in FFmpeg multi-audio.',
+    detail: 'Zero webview lag. Instant poster scrolling, R8-compiled into a 10.0 MB APK with built-in FFmpeg multi-audio.',
   },
   {
     icon: Smartphone,
@@ -71,7 +71,7 @@ export function MobileShowcase({ os }: { os: DetectedOS }) {
                 className={`btn ${os === 'android' ? 'btn--primary' : 'btn--ghost'} btn--os`}
               >
                 <AndroidIcon size={17} />
-                <span>Download for Android · 9.9 MB</span>
+                <span>Download for Android · 10.0 MB</span>
               </a>
               <span className="mobile-meta-note">Android 8.0+ · Nickname v2.0.0 · 100% Free</span>
             </div>
