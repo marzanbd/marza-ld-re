@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "marza-stream",
     "public": "dist",
     "ignore": [
       "firebase.json",
